@@ -2,14 +2,15 @@
 .hero {
   --hero-ease: cubic-bezier(0.77, 0, 0.18, 1);
   --hero-ease-out: cubic-bezier(0.22, 0.75, 0.25, 1);
+  --hero-nav-clearance: 118px;
 
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
   gap: clamp(28px, 4vw, 72px);
-  height: min(820px, calc(100svh - 24px));
+  height: 100svh;
   min-height: 660px;
-  padding: var(--section-space) var(--section-gutter);
+  padding: var(--hero-nav-clearance) var(--section-gutter) var(--section-space);
   overflow: hidden;
   color: #fff;
   background: var(--primary, #14243a);
@@ -37,7 +38,7 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   min-height: 0;
 }
 
@@ -506,7 +507,7 @@
   .hero {
     grid-template-columns: 1fr;
     height: auto;
-    min-height: 0;
+    min-height: 100svh;
     gap: 32px;
     padding-bottom: var(--section-space);
   }
@@ -525,9 +526,15 @@
   }
 }
 
+@media (max-width: 900px) {
+  .hero {
+    --hero-nav-clearance: 186px;
+  }
+}
+
 @media (max-width: 640px) {
   .hero {
-    padding-top: 84px;
+    padding-top: var(--hero-nav-clearance);
   }
 
   .hero-stage {
