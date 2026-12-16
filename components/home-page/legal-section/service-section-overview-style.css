@@ -1,0 +1,241 @@
+.service-overview {
+  --side-space: var(--section-gutter);
+  --glass: rgb(255 255 255 / 10%);
+  --glass-line: rgb(255 255 255 / 22%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(40px, 6vw, 96px);
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--section-space) var(--side-space);
+}
+
+/* Left: the image frame. Slides are stacked and cross-fade. */
+.service-overview__media {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  border-radius: 28px;
+  background: var(--secondary);
+  box-shadow: 0 30px 50px -28px rgb(6 14 28 / 55%);
+  isolation: isolate;
+}
+
+/* A soft navy fade at the bottom keeps the frame tied to the hero. */
+.service-overview__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--secondary) 55%, transparent),
+    transparent 45%
+  );
+  pointer-events: none;
+}
+
+.service-overview__image {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 900ms ease,
+    transform 7s ease-out;
+}
+
+.service-overview__image.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Right: content. All slides share one grid cell so the height never jumps. */
+.service-overview__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.service-overview__slides {
+  display: grid;
+}
+
+.service-overview__slide {
+  grid-area: 1 / 1;
+  align-self: start;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms ease,
+    transform 500ms ease,
+    visibility 0s linear 500ms;
+}
+
+.service-overview__slide.is-active {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 700ms ease 250ms,
+    transform 700ms ease 250ms,
+    visibility 0s;
+}
+
+/* The short gold rule echoes the one beside "What we do". */
+.service-overview__slide::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin-bottom: 26px;
+  background: var(--accent);
+}
+
+.service-overview__slide h2 {
+  margin: 0;
+  color: var(--primary);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(34px, 3.6vw, 50px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -1.2px;
+  text-wrap: balance;
+}
+
+.service-overview__slide p {
+  max-width: 46ch;
+  margin: 22px 0 0;
+  color: var(--secondary-text);
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* Progress bars: the active one fills over the slide interval, then advances. */
+.service-overview__nav {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+}
+
+.service-overview__dot {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 30%);
+  cursor: pointer;
+  transition:
+    width 500ms cubic-bezier(0.22, 0.75, 0.25, 1),
+    background 300ms ease;
+}
+
+.service-overview__dot::before {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
+}
+
+.service-overview__dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.service-overview__bar {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 999px;
+  background: transparent;
+}
+
+.service-overview__dot:hover {
+  background: rgb(255 255 255 / 55%);
+}
+
+.service-overview__dot[aria-current="true"] {
+  width: 64px;
+  background: rgb(255 255 255 / 22%);
+}
+
+.service-overview__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: service-overview-fill var(--interval, 6000ms) linear forwards;
+}
+
+.service-overview--paused .service-overview__fill {
+  animation-play-state: paused;
+}
+
+.service-overview:focus-within .service-overview__fill {
+  animation-play-state: paused;
+}
+
+/* Reduced motion: no autoplay, so the active bar simply stays full. */
+.service-overview--manual .service-overview__fill {
+  transform: scaleX(1);
+  animation: none;
+}
+
+@keyframes service-overview-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .service-overview {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 36px;
+  }
+
+  .service-overview__media {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .service-overview__media {
+    border-radius: 22px;
+  }
+
+  .service-overview__slide p {
+    font-size: 16px;
+  }
+
+  .service-overview__nav {
+    left: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-overview__image,
+  .service-overview__image.is-active {
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+
+  .service-overview__slide,
+  .service-overview__slide.is-active {
+    transform: none;
+    transition:
+      opacity 300ms ease,
+      visibility 0s;
+  }
+}

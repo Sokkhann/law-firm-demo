@@ -1,0 +1,593 @@
+/* ================= HERO ================= */
+.hero {
+  --hero-ease: cubic-bezier(0.77, 0, 0.18, 1);
+  --hero-ease-out: cubic-bezier(0.22, 0.75, 0.25, 1);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 4vw, 72px);
+  height: min(820px, calc(100svh - 24px));
+  min-height: 660px;
+  padding: var(--section-space) var(--section-gutter);
+  overflow: hidden;
+  color: #fff;
+  background: var(--primary, #14243a);
+}
+
+/* soft drifting glow behind everything */
+.hero-glow {
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 820px;
+  max-height: 820px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 162, 75, 0.16), transparent 65%);
+  filter: blur(20px);
+  pointer-events: none;
+  animation: hero-glow-drift 14s ease-in-out infinite alternate;
+}
+
+/* ---------- left column ---------- */
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.hero-texts {
+  display: grid;
+  flex: 0 0 auto;
+  align-content: center;
+}
+
+.hero-text {
+  grid-area: 1 / 1;
+  align-self: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 320ms ease, visibility 0s linear 320ms;
+}
+
+.hero-text.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 320ms ease;
+}
+
+/* staggered entrance: only runs on the active slide */
+.hero-text.is-active .hero-lede,
+.hero-text.is-active .hero-sub,
+.hero-actions {
+  animation: hero-rise 850ms var(--hero-ease-out) both;
+  animation-delay: calc(260ms + var(--i, 0) * 100ms);
+}
+
+.hero-text.is-active .hero-line-inner {
+  animation: hero-line-up 1000ms var(--hero-ease-out) both;
+  animation-delay: calc(260ms + var(--i, 0) * 120ms);
+}
+
+.hero-title {
+  margin: 0 0 24px;
+  color: #fff;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(2.2rem, 3.9vw, 3.7rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+/* masks so each title line slides up from behind a clip */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.hero-line-inner {
+  display: block;
+}
+
+.hero-title-accent {
+  color: var(--accent, #c9a24b);
+}
+
+.hero-lede,
+.hero-sub {
+  max-width: 540px;
+  margin: 0;
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+
+.hero-lede {
+  color: #f7f5f0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.hero-sub {
+  margin-top: 12px;
+  color: rgba(217, 224, 232, 0.78);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* ---------- button ---------- */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 34px;
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 8px 8px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(20, 36, 58, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  transition: background 300ms ease, border-color 300ms ease, transform 300ms var(--hero-ease-out);
+}
+
+.hero-link:hover,
+.hero-link:active {
+  border-color: rgba(201, 162, 75, 0.7);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hero-link:hover {
+  transform: translateY(-2px);
+}
+
+.hero-link:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.hero-link:focus-visible {
+  outline: 2px solid var(--accent, #c9a24b);
+  outline-offset: 4px;
+}
+
+/* arrow circle: two arrows, one leaves right while the next enters from the left */
+.hero-link-icon {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--accent, #c9a24b);
+  color: var(--primary, #14243a);
+}
+
+.hero-link-arrow {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 500ms var(--hero-ease-out);
+}
+
+.hero-link-arrow-in {
+  transform: translateX(-100%);
+}
+
+.hero-link:hover .hero-link-arrow,
+.hero-link:active .hero-link-arrow,
+.hero-link:focus-visible .hero-link-arrow {
+  transform: translateX(100%);
+}
+
+.hero-link:hover .hero-link-arrow-in,
+.hero-link:active .hero-link-arrow-in,
+.hero-link:focus-visible .hero-link-arrow-in {
+  transform: translateX(0);
+}
+
+/* ---------- slide indicator (centered on the screen) ---------- */
+.hero-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.hero-bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hero-bar {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: width 500ms var(--hero-ease-out), background 300ms ease;
+}
+
+/* larger invisible hit area for the small dots */
+.hero-bar::before {
+  content: "";
+  position: absolute;
+  inset: -10px -4px;
+}
+
+.hero-bar:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.hero-bar.is-active {
+  width: 64px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.hero-bar:focus-visible {
+  outline: 2px solid var(--accent, #c9a24b);
+  outline-offset: 4px;
+}
+
+.hero-bar-track {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.hero-bar-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent, #c9a24b);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hero-bar.is-active .hero-bar-track::after {
+  animation: hero-progress var(--slide-duration) linear forwards;
+}
+
+/* ---------- right: image stage ---------- */
+.hero-stage {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  height: min(100%, 520px);
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 40px 80px rgba(5, 12, 24, 0.45);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  /* the old slide stays fully visible until the new one has faded in over it */
+  transition: opacity 0s linear 900ms;
+}
+
+.hero-media.is-active {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 900ms ease;
+}
+
+.hero-media-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  /* slightly muted so different photos feel like one set */
+  filter: saturate(0.85) contrast(1.05);
+}
+
+.hero-media.is-active .hero-media-image {
+  animation: hero-zoom 2400ms ease-out both;
+}
+
+.hero-stage-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(0deg, rgba(20, 36, 58, 0.75) 0%, transparent 38%),
+    linear-gradient(180deg, rgba(20, 36, 58, 0.35) 0%, transparent 25%);
+  pointer-events: none;
+}
+
+.hero-stage-eyebrow {
+  position: absolute;
+  z-index: 4;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(20, 36, 58, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--accent, #c9a24b);
+}
+
+.hero-stage-eyebrow-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: hero-label-change 420ms var(--hero-ease-out) both;
+}
+
+.hero-stage-eyebrow-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.hero-stage-eyebrow-text {
+  margin: 0;
+  color: #f7f5f0;
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+}
+
+/* slide counter, top right of the image */
+.hero-counter {
+  position: absolute;
+  z-index: 4;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: baseline;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(20, 36, 58, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.hero-counter-content {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  animation: hero-label-change 420ms var(--hero-ease-out) both;
+}
+
+.hero-counter strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.hero-counter span {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- glass info card (same glass as the progress bar) ---------- */
+.hero-card {
+  position: absolute;
+  z-index: 4;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  width: fit-content;
+  max-width: calc(100% - 40px);
+  padding: 16px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: rgba(20, 36, 58, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: hero-rise 900ms var(--hero-ease-out) 700ms both;
+}
+
+.hero-card-item {
+  --tone: var(--accent, #c9a24b);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* second item gets its own colour */
+.hero-card-item:last-child {
+  --tone: #6fc3ff;
+}
+
+.hero-card-label {
+  color: var(--tone);
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* description text: same soft tone and weight as the other descriptions */
+.hero-card-value {
+  color: rgba(217, 224, 232, 0.85);
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.hero-card-divider {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- keyframes ---------- */
+@keyframes hero-zoom {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1); }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(26px); filter: blur(6px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes hero-line-up {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes hero-label-change {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes hero-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(201, 162, 75, 0.55); }
+  70%  { box-shadow: 0 0 0 10px rgba(201, 162, 75, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 162, 75, 0); }
+}
+
+@keyframes hero-glow-drift {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(8%, 10%); }
+}
+
+/* ---------- tablet & mobile ---------- */
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+    gap: 32px;
+    padding-bottom: var(--section-space);
+  }
+
+  .hero-stage {
+    order: -1;
+    height: clamp(240px, 44vw, 360px);
+  }
+
+  .hero-copy {
+    gap: 0;
+  }
+
+  .hero-texts {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 84px;
+  }
+
+  .hero-stage {
+    border-radius: 24px;
+  }
+
+  .hero-stage-eyebrow {
+    top: 12px;
+    left: 12px;
+  }
+
+  .hero-controls {
+    bottom: 24px;
+  }
+
+  .hero-counter {
+    top: 12px;
+    right: 12px;
+  }
+
+  .hero-card {
+    left: 12px;
+    bottom: 12px;
+    padding: 12px 16px;
+    gap: 16px;
+  }
+
+  .hero-card-item:last-child,
+  .hero-card-divider {
+    display: none;
+  }
+
+  .hero-texts {
+    min-height: 470px;
+  }
+
+  .hero-sub {
+    display: none;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow,
+  .hero-media.is-active,
+  .hero-media.is-active .hero-media-image,
+  .hero-text.is-active .hero-line-inner,
+  .hero-text.is-active .hero-lede,
+  .hero-text.is-active .hero-sub,
+  .hero-actions,
+  .hero-stage-eyebrow-content,
+  .hero-counter-content,
+  .hero-card {
+    animation: none;
+  }
+
+  .hero-text,
+  .hero-media,
+  .hero-link,
+  .hero-link-arrow {
+    transition: none;
+  }
+}
