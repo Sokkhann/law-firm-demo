@@ -261,6 +261,26 @@
     min-height: 0;
   }
 
+  .legal-section__copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .legal-section__eyebrow {
+    justify-content: center;
+  }
+
+  .legal-section__eyebrow::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .legal-section__copy .legal-section__services-button {
+    align-self: center;
+  }
+
   .legal-section__carousel {
     grid-area: 2 / 1;
     -webkit-mask-image: none;

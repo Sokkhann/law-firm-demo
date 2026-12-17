@@ -200,6 +200,7 @@
 
 @media (max-width: 900px) {
   .service-overview {
+    position: relative;
     grid-template-columns: minmax(0, 1fr);
     row-gap: 36px;
   }
@@ -207,10 +208,38 @@
   .service-overview__media {
     aspect-ratio: 4 / 3;
   }
+
+  .service-overview__content {
+    position: absolute;
+    inset: var(--section-space) var(--side-space) calc(var(--section-space) + 56px);
+    z-index: 3;
+    justify-content: flex-end;
+    padding: 0 clamp(20px, 4vw, 36px);
+    pointer-events: none;
+  }
+
+  .service-overview__slides {
+    align-content: end;
+  }
+
+  .service-overview__slide {
+    align-self: end;
+    text-align: left;
+  }
+
+  .service-overview__slide h2 {
+    color: #fff;
+    font-size: clamp(30px, 4vw, 42px);
+  }
+
+  .service-overview__slide p {
+    color: rgb(255 255 255 / 84%);
+  }
 }
 
 @media (max-width: 600px) {
   .service-overview__media {
+    aspect-ratio: 1 / 1;
     border-radius: 22px;
   }
 

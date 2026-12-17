@@ -25,6 +25,7 @@ function Sparkles() {
 export default function NavbarComponent() {
   const [isCompact, setIsCompact] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hitLink, setHitLink] = useState<string | null>(null);
   const [hitCycle, setHitCycle] = useState(0);
   const pathname = usePathname();
@@ -79,9 +80,12 @@ export default function NavbarComponent() {
 
   return (
     <header
-      className={`nav${isCompact && !isHovered ? " is-compact" : ""}`}
+      className={`nav${isCompact && !isHovered && !isMenuOpen ? " is-compact" : ""}${isMenuOpen ? " is-menu-open" : ""}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setIsMenuOpen(false);
+      }}
     >
       <Link className="brand" href="/" aria-label="ENG & Associates Law Office home">
         <Image
@@ -94,7 +98,11 @@ export default function NavbarComponent() {
         />
       </Link>
 
-      <nav className="nav-links" aria-label="Main navigation">
+      <nav
+        className={`nav-links${isMenuOpen ? " is-open" : ""}`}
+        id="primary-navigation"
+        aria-label="Main navigation"
+      >
         {navItems.map((item) => {
           const isActive =
             item.href === "/"
@@ -106,7 +114,10 @@ export default function NavbarComponent() {
               key={item.label}
               className={`${hitLink === item.label ? "is-hit " : ""}${isActive ? "is-active" : ""}`}
               href={item.href}
-              onClick={(event) => triggerHit(event, item.label, item.href)}
+              onClick={(event) => {
+                setIsMenuOpen(false);
+                triggerHit(event, item.label, item.href);
+              }}
               aria-current={isActive ? "page" : undefined}
             >
               {item.label}
@@ -115,6 +126,19 @@ export default function NavbarComponent() {
           );
         })}
       </nav>
+
+      <button
+        className="nav-toggle"
+        type="button"
+        aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={isMenuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setIsMenuOpen((isOpen) => !isOpen)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
 
       <div className="nav-actions">
         <span className="nav-sun" aria-hidden="true">
@@ -126,7 +150,10 @@ export default function NavbarComponent() {
         <Link
           className={`consult-link${hitLink === "Contact Us" ? " is-hit " : ""}${pathname === "/contact" ? " is-active" : ""}`}
           href="/contact"
-          onClick={(event) => triggerHit(event, "Contact Us", "/contact")}
+          onClick={(event) => {
+            setIsMenuOpen(false);
+            triggerHit(event, "Contact Us", "/contact");
+          }}
           aria-current={pathname === "/contact" ? "page" : undefined}
         >
           Contact Us
