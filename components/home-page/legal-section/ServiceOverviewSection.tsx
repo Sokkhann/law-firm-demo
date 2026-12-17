@@ -9,7 +9,8 @@ const INTERVAL = 5000; // ms each slide stays on screen
 
 const slides = [
   {
-    title: "Legal strategy, counsel and execution.",
+    title: "Legal strategy,",
+    highlight: "counsel and execution.",
     description:
       "We counsel, we represent, and we document, with urgency, priority, and focus.",
     image:
@@ -17,7 +18,8 @@ const slides = [
     alt: "Lawyers reviewing documents together in a meeting room",
   },
   {
-    title: "Work with experienced counsel in Cambodia.",
+    title: "Work with experienced counsel",
+    highlight: "in Cambodia.",
     description:
       "Our professional team offers depth of legal expertise, efficiency, and high-quality work.",
     image:
@@ -82,7 +84,7 @@ export default function ServiceOverviewSection() {
               key={slide.title}
               type="button"
               className="service-overview__dot"
-              aria-label={`Show slide ${index + 1}: ${slide.title}`}
+              aria-label={`Show slide ${index + 1}: ${slide.title} ${slide.highlight}`}
               aria-current={index === active}
               onClick={() => setActive(index)}
             >
@@ -112,7 +114,9 @@ export default function ServiceOverviewSection() {
               aria-label={`${index + 1} of ${slides.length}`}
               aria-hidden={index !== active}
             >
-              <h2>{slide.title}</h2>
+              <h2>
+                {slide.title} <em>{slide.highlight}</em>
+              </h2>
               <p>{slide.description}</p>
             </div>
           ))}

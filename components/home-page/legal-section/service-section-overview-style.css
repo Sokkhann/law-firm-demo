@@ -98,11 +98,17 @@
   margin: 0;
   color: var(--navy);
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(34px, 3.6vw, 50px);
-  font-weight: 400;
+  font-size: var(--home-title-size);
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -1.2px;
   text-wrap: balance;
+}
+
+.service-overview__slide h2 em {
+  color: var(--accent-text);
+  font-style: normal;
+  font-weight: 600;
 }
 
 .service-overview__slide p {
@@ -110,7 +116,7 @@
   margin: 22px 0 0;
   color: var(--secondary-text);
   font-family: var(--font-inter), Arial, sans-serif;
-  font-size: 17px;
+  font-size: var(--home-copy-size);
   line-height: 1.8;
 }
 
@@ -229,7 +235,11 @@
 
   .service-overview__slide h2 {
     color: #fff;
-    font-size: clamp(30px, 4vw, 42px);
+    font-size: var(--home-title-size);
+  }
+
+  .service-overview__slide h2 em {
+    color: var(--accent);
   }
 
   .service-overview__slide p {
@@ -244,7 +254,7 @@
   }
 
   .service-overview__slide p {
-    font-size: 16px;
+    font-size: var(--home-copy-size);
   }
 
   .service-overview__nav {

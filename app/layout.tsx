@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import NavbarComponent from "@/components/NavbarComponent";
 import Footer from "@/components/footer/Footer";
+import GetInTouchComponent from "@/components/get-in-touch/GetInTouchComponent";
 import "./globals.css";
 
 const inter = Inter({
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <NavbarComponent />
         <div className="flex-1">{children}</div>
         <Footer />
+        <GetInTouchComponent />
       </body>
     </html>
   );

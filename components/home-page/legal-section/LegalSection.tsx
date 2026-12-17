@@ -104,7 +104,7 @@ export default function LegalSection() {
           scroller.getBoundingClientRect().left +
           32;
 
-      scroller.style.setProperty("--fade-end", `${offset}px`);
+      scroller.style.setProperty("--fade-end", `${offset + 48}px`);
       scroller.style.scrollPaddingLeft = `${offset}px`;
       position = set * MAIN_COPY - offset;
       scroller.scrollLeft = position;
@@ -217,8 +217,7 @@ export default function LegalSection() {
           <span /> What we do
         </p>
         <h2>
-          Legal excellence,
-          <br />
+          Legal excellence,{" "}
           <em>tailored to you.</em>
         </h2>
         <a

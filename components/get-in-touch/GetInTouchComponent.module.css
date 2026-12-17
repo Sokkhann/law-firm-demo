@@ -1,0 +1,278 @@
+.widget {
+  position: fixed;
+  right: max(var(--screen-edge-gap), env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+  font-family: var(--font-inter), Arial, sans-serif;
+}
+
+.panel {
+  position: relative;
+  width: min(300px, calc(100vw - 32px));
+  max-height: min(560px, calc(100svh - 112px));
+  overflow-y: auto;
+  padding: 22px 20px 16px;
+  border: 1px solid color-mix(in srgb, var(--main-background) 35%, var(--accent));
+  border-radius: 27px;
+  background: var(--secondary);
+  box-shadow: 0 18px 55px rgba(20, 36, 58, 0.2);
+  animation: panel-in 180ms ease-out both;
+  scrollbar-width: none;
+}
+
+.panel::-webkit-scrollbar {
+  display: none;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.title {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.options {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+.optionIcon {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--accent);
+  box-shadow: 0 6px 15px rgba(20, 36, 58, 0.35);
+  color: var(--secondary);
+}
+
+.optionIcon svg,
+.rotatingIcon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.optionLink {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0;
+  border-radius: 4px;
+}
+
+.optionLink:focus-visible,
+.toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.optionLabel {
+  color: var(--main-background);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.optionDetail {
+  overflow-wrap: anywhere;
+  color: color-mix(in srgb, var(--main-background) 92%, transparent);
+  font-size: 14px;
+  line-height: 1.4;
+  transition: color 150ms ease;
+}
+
+.optionLink:hover .optionDetail {
+  color: var(--accent);
+}
+
+.toggle {
+  position: relative;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--secondary);
+  box-shadow: 0 9px 26px rgba(20, 36, 58, 0.3);
+  color: var(--main-background);
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.toggle::before {
+  position: absolute;
+  inset: -5px;
+  border: 2px solid color-mix(in srgb, var(--accent) 72%, transparent);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  animation: ring-pulse 2.4s ease-out infinite;
+}
+
+.toggle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(20, 36, 58, 0.38);
+}
+
+.toggleOpen::before {
+  animation: none;
+  opacity: 0;
+}
+
+.rotatingIcons {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+.rotatingIcon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  color: var(--accent);
+  animation: icon-cycle 6s ease-in-out infinite;
+}
+
+.rotatingEmail {
+  animation-delay: -2s;
+}
+
+.rotatingPhone {
+  animation-delay: -4s;
+}
+
+.closeIcon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  color: var(--accent);
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+@keyframes icon-cycle {
+  0%,
+  27% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+  33%,
+  94% {
+    opacity: 0;
+    transform: scale(0.55) rotate(-35deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes ring-pulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.94);
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .widget {
+    right: max(var(--screen-edge-gap), env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    gap: 16px;
+  }
+
+  .panel {
+    padding: 18px 16px 14px;
+    border-radius: 22px;
+  }
+
+  .option {
+    gap: 8px;
+  }
+
+  .optionIcon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .toggle {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .toggle,
+  .optionDetail {
+    animation: none;
+    transition: none;
+  }
+
+  .toggle::before {
+    animation: none;
+  }
+
+  .rotatingIcon {
+    animation: none;
+  }
+
+  .rotatingIcon:first-child {
+    opacity: 1;
+  }
+}

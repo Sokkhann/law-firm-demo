@@ -40,9 +40,14 @@
 .team-header h2 {
   margin: 0;
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: var(--text-h2-lg);
+  font-size: var(--home-title-size);
   font-weight: 600;
   line-height: 1.2;
+}
+
+.team-header h2 em {
+  color: var(--accent-text);
+  font-style: normal;
 }
 
 .team-divider {
@@ -178,8 +183,7 @@
 }
 
 /* Photo sparkles: four-point stars */
-.team-sparkle,
-.gavel-spark {
+.team-sparkle {
   position: absolute;
   background: color-mix(in srgb, var(--accent) 70%, white 30%);
   clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
@@ -214,8 +218,8 @@
   text-align: center;
 }
 
-/* Gavel badge sitting on the photo / label boundary */
-.team-gavel {
+/* Justice scales sit on the photo / label boundary. */
+.team-scales {
   position: absolute;
   top: -28px;
   left: 50%;
@@ -232,48 +236,23 @@
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   color: var(--accent);
-  transition:
-    box-shadow 0.4s ease,
-    background 0.4s ease;
+  transition: box-shadow 0.4s ease, background 0.4s ease;
 }
 
-.team-gavel svg {
+.team-scales svg {
   width: 36px;
   height: auto;
   overflow: visible;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-/* Raised, ready to strike */
-.gavel-arm {
+.scales-beam {
   transform-box: view-box;
-  transform-origin: 46px 24px;
-  transform: rotate(32deg);
+  transform-origin: 28px 13px;
 }
-
-.gavel-band {
-  fill: var(--primary);
-  opacity: 0.55;
-}
-
-.gavel-block,
-.gavel-base {
-  transition: fill 0.3s ease;
-}
-
-/* Sparks that fly off the sound block */
-.gavel-spark {
-  z-index: 5;
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  transform: scale(0);
-}
-
-.gavel-spark.k1 { left: 22px; top: 34px; --dx: -14px; --dy: -16px; }
-.gavel-spark.k2 { left: 28px; top: 33px; --dx: 10px; --dy: -22px; width: 10px; height: 10px; }
-.gavel-spark.k3 { left: 16px; top: 35px; --dx: -18px; --dy: -4px; width: 6px; height: 6px; }
-.gavel-spark.k4 { left: 24px; top: 36px; --dx: 4px; --dy: -26px; width: 7px; height: 7px; }
-.gavel-spark.k5 { left: 30px; top: 36px; --dx: 17px; --dy: -10px; width: 9px; height: 9px; }
 
 .team-info h3 {
   margin: 0;
@@ -298,7 +277,7 @@
 .team-info p {
   margin: 4px 0 0;
   color: var(--accent-text);
-  font-size: calc(var(--text-card-body-sm) + 4px);
+  font-size: var(--home-copy-size);
   line-height: 1.4;
 }
 
@@ -356,32 +335,17 @@
 .team-card:hover .team-sparkle.s7 { animation-delay: 0.15s; animation-duration: 1.7s; }
 .team-card:hover .team-sparkle.s8 { animation-delay: 0.9s; animation-duration: 2s; }
 
-/* Gavel strikes, then rests on its sound block while sparks keep flying */
-.team-card:hover .team-gavel,
-.team-card:focus-within .team-gavel {
+/* The scales gently rock around their center while the card is active. */
+.team-card:hover .team-scales,
+.team-card:focus-within .team-scales {
   background: color-mix(in srgb, var(--secondary) 86%, transparent);
   box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
-.team-card:hover .gavel-arm,
-.team-card:focus-within .gavel-arm {
-  animation: team-gavel-strike 0.9s cubic-bezier(0.5, 0, 0.75, 0.4) forwards;
+.team-card:hover .scales-beam,
+.team-card:focus-within .scales-beam {
+  animation: team-scales-balance 1.8s ease-in-out infinite alternate;
 }
-
-.team-card:hover .gavel-block,
-.team-card:focus-within .gavel-block {
-  animation: team-block-flash 0.9s ease-out forwards;
-}
-
-.team-card:hover .gavel-spark,
-.team-card:focus-within .gavel-spark {
-  animation: team-gavel-spark 1.5s ease-out 0.4s infinite;
-}
-
-.team-card:hover .gavel-spark.k2 { animation-delay: 0.55s; }
-.team-card:hover .gavel-spark.k3 { animation-delay: 0.7s; }
-.team-card:hover .gavel-spark.k4 { animation-delay: 0.85s; }
-.team-card:hover .gavel-spark.k5 { animation-delay: 1s; }
 
 .team-card:hover .team-info h3::after,
 .team-card:focus-within .team-info h3::after {
@@ -399,35 +363,12 @@
   50% { opacity: 1; transform: scale(1.25) rotate(90deg); }
 }
 
-@keyframes team-gavel-strike {
-  0% { transform: rotate(32deg); }
-  45% { transform: rotate(0deg); }
-  60% { transform: rotate(9deg); }
-  78% { transform: rotate(0deg); }
-  88% { transform: rotate(3deg); }
-  100% { transform: rotate(0deg); }
-}
-
-@keyframes team-block-flash {
-  0%,
-  40% { opacity: 1; }
-  48% { opacity: 0.5; }
-  100% { opacity: 1; }
-}
-
-@keyframes team-gavel-spark {
-  0% { opacity: 0; transform: translate(0, 0) scale(0) rotate(0deg); }
-  25% { opacity: 1; transform: translate(calc(var(--dx) * 0.4), calc(var(--dy) * 0.4)) scale(1) rotate(60deg); }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.3) rotate(160deg); }
+@keyframes team-scales-balance {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
 }
 
 /* Responsive */
-@media (max-width: 1023px) {
-  .team-header h2 {
-    font-size: var(--text-h2-md);
-  }
-}
-
 @media (max-width: 800px) {
   .team-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -446,7 +387,7 @@
   }
 
   .team-header h2 {
-    font-size: clamp(28px, 7vw, 34px);
+    font-size: var(--home-title-size);
   }
 
   .team-eyebrow {
@@ -479,9 +420,21 @@
   }
 
   .team-view-link {
-    gap: 12px;
-    padding: 6px 6px 6px 18px;
-    font-size: clamp(12px, 3.5vw, 15px);
+    gap: 0;
+    padding: 8px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--secondary);
+    box-shadow: none;
+    font-size: var(--home-button-size);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 5px;
+  }
+
+  .team-view-link .hero-link-icon {
+    display: none;
   }
 }
 
@@ -491,7 +444,8 @@
   .team-card::before,
   .team-card::after,
   .team-photo img,
-  .team-gavel,
+  .team-scales,
+  .scales-beam,
   .team-info h3::after {
     transition: none;
   }
@@ -509,18 +463,9 @@
   .team-card:focus-within .team-photo::after,
   .team-card:hover .team-sparkle,
   .team-card:focus-within .team-sparkle,
-  .team-card:hover .gavel-arm,
-  .team-card:focus-within .gavel-arm,
-  .team-card:hover .gavel-block,
-  .team-card:focus-within .gavel-block,
-  .team-card:hover .gavel-spark,
-  .team-card:focus-within .gavel-spark {
+  .team-card:hover .scales-beam,
+  .team-card:focus-within .scales-beam {
     animation: none;
-  }
-
-  .team-card:hover .gavel-arm,
-  .team-card:focus-within .gavel-arm {
-    transform: rotate(0deg);
   }
 
   .team-card:hover .team-sparkle,

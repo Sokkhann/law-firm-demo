@@ -35,72 +35,73 @@ const attorneys: Attorney[] = [
 ];
 
 const photoSparkles = [1, 2, 3, 4, 5, 6, 7, 8];
-const gavelSparks = [1, 2, 3, 4, 5];
 
-/* Gavel that strikes its sound block on card hover */
-function Gavel() {
+function ScalesOfJustice() {
   return (
-    <span className="team-gavel" aria-hidden="true">
-      <svg viewBox="0 0 56 44" fill="currentColor" focusable="false">
-        <g className="gavel-arm">
-          <rect x="18" y="22.5" width="28" height="3" rx="1.5" />
-          <rect x="13" y="12" width="10" height="22" rx="2.5" />
-          <rect className="gavel-band" x="15" y="12" width="1.2" height="22" />
-          <rect className="gavel-band" x="19.8" y="12" width="1.2" height="22" />
+    <span className="team-scales" aria-hidden="true">
+      <svg viewBox="0 0 56 48" fill="none" focusable="false">
+        <g className="scales-beam">
+          <path d="M9 13h38M13 13 7 28m6-15 6 15m24-15-6 15m6-15 6 15" />
+          <path d="M6 28h14l-2.5 5h-9zm30 0h14l-2.5 5h-9z" />
         </g>
-        <rect className="gavel-block" x="6" y="34" width="24" height="4" rx="1" />
-        <rect className="gavel-base" x="9" y="38" width="18" height="3" rx="1" />
+        <path d="M28 13v27m-9 4h18m-14-4h10" />
+        <circle cx="28" cy="13" r="2.5" fill="currentColor" />
       </svg>
-      {gavelSparks.map((n) => (
-        <i key={n} className={`gavel-spark k${n}`} />
-      ))}
     </span>
   );
 }
 
-export default function OurTeamSection() {
+export default function OurTeamSection({
+  showViewLink = true,
+}: {
+  showViewLink?: boolean;
+}) {
   return (
     <section className="team" id="attorneys" aria-labelledby="team-heading">
       <div className="team-inner">
         <header className="team-header">
           <p className="team-eyebrow">Meet Our Team</p>
-          <h2 id="team-heading">Our professional team.</h2>
+          <h2 id="team-heading">
+            Our <em>professional team.</em>
+          </h2>
           
-          <div className="team-view-action">
-            <a className="hero-link team-view-link" href="/professional-team">
-              <span>View the team</span>
-              <span className="hero-link-icon" aria-hidden="true">
-                <span className="hero-link-arrow">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="18"
-                    height="18"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+          {showViewLink && (
+            <div className="team-view-action">
+              <a className="hero-link team-view-link" href="/professional-team">
+                <span>View the team</span>
+                <span className="hero-link-icon" aria-hidden="true">
+                  <span className="hero-link-arrow">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                  <span className="hero-link-arrow hero-link-arrow-in">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
                 </span>
-                <span className="hero-link-arrow hero-link-arrow-in">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="18"
-                    height="18"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
-              </span>
-            </a>
-          </div>
+              </a>
+            </div>
+          )}
         </header>
 
         <ul className="team-grid">
@@ -114,7 +115,7 @@ export default function OurTeamSection() {
                 ))}
               </a>
               <div className="team-info">
-                <Gavel />
+                <ScalesOfJustice />
                 <h3>{person.name}</h3>
                 {person.roles.map((role) => (
                   <p key={role}>{role}</p>
