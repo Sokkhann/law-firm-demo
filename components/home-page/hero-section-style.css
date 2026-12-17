@@ -12,8 +12,8 @@
   min-height: 640px;
   padding: var(--hero-nav-clearance) var(--section-gutter) var(--section-space);
   overflow: hidden;
-  color: #fff;
-  background: var(--primary, #14243a);
+  color: var(--primary-text);
+  background: var(--primary);
 }
 
 /* soft drifting glow behind everything */
@@ -79,7 +79,7 @@
 
 .hero-title {
   margin: 0 0 24px;
-  color: #fff;
+  color: var(--primary-text);
   font-family: var(--font-playfair), Georgia, serif;
   font-size: clamp(2.2rem, 3.9vw, 4.25rem);
   font-weight: 600;
@@ -99,7 +99,7 @@
 }
 
 .hero-title-accent {
-  color: var(--accent, #c9a24b);
+  color: var(--accent-text, #765b2b);
 }
 
 .hero-lede,
@@ -110,14 +110,14 @@
 }
 
 .hero-lede {
-  color: #f7f5f0;
+  color: var(--primary-text);
   font-size: 1.05rem;
   line-height: 1.7;
 }
 
 .hero-sub {
   margin-top: 12px;
-  color: rgba(217, 224, 232, 0.78);
+  color: var(--secondary-text);
   font-size: 1.05rem;
   line-height: 1.7;
 }
@@ -136,9 +136,9 @@
   align-items: center;
   gap: 18px;
   padding: 8px 8px 8px 28px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(20, 36, 58, 0.2);
   border-radius: 999px;
-  background: rgba(20, 36, 58, 0.45);
+  background: var(--secondary);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: #fff;
@@ -153,7 +153,7 @@
 .hero-link:hover,
 .hero-link:active {
   border-color: rgba(201, 162, 75, 0.7);
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(20, 36, 58, 0.72);
 }
 
 .hero-link:hover {
@@ -179,7 +179,7 @@
   overflow: hidden;
   border-radius: 50%;
   background: var(--accent, #c9a24b);
-  color: var(--primary, #14243a);
+  color: var(--navy, #14243a);
 }
 
 .hero-link-arrow {
@@ -232,7 +232,7 @@
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(20, 36, 58, 0.2);
   cursor: pointer;
   transition: width 500ms var(--hero-ease-out), background 300ms ease;
 }
@@ -245,12 +245,12 @@
 }
 
 .hero-bar:hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(20, 36, 58, 0.38);
 }
 
 .hero-bar.is-active {
   width: 64px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(20, 36, 58, 0.12);
 }
 
 .hero-bar:focus-visible {

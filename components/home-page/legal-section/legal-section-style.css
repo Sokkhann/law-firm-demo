@@ -43,7 +43,7 @@
 
 .legal-section__copy h2 {
   margin: 22px 0 0;
-  color: var(--primary);
+  color: var(--navy);
   font-family: var(--font-playfair), Georgia, serif;
   font-size: clamp(38px, 4vw, 52px);
   font-weight: 400;
@@ -62,7 +62,7 @@
   margin-top: 32px;
   border-color: rgb(20 36 58 / 24%);
   background: var(--accent);
-  color: var(--primary);
+  color: var(--navy);
   box-shadow: 0 12px 28px rgb(20 36 58 / 18%);
 }
 
@@ -73,7 +73,7 @@
 }
 
 .legal-section__copy .legal-section__services-button .hero-link-icon {
-  background: var(--primary);
+  background: var(--navy);
   color: var(--accent);
 }
 
@@ -128,7 +128,7 @@
 /* Each card is a notarized certificate: paper, an inset keyline, and a seal. */
 .legal-section__card {
   --fill: var(--card-background);
-  --title: var(--primary);
+  --title: var(--navy);
   --text: var(--secondary-text);
   --mark: var(--accent);
   --keyline: color-mix(in srgb, var(--mark) 55%, transparent);

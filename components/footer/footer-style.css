@@ -127,7 +127,7 @@
 .footer-bottom {
   padding: 18px var(--section-gutter);
   border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
-  background: var(--primary);
+  background: var(--secondary);
 }
 
 .footer-bottom-inner {
@@ -185,7 +185,7 @@
   border: 1px solid var(--accent);
   border-radius: 50%;
   background: var(--accent);
-  color: var(--primary);
+  color: var(--navy);
   cursor: pointer;
   transition: background-color 0.25s ease, transform 0.25s ease;
 }
